@@ -1,0 +1,43 @@
+
+{
+  "movie": "KING",
+  "currency": "INR",
+  "lastUpdated": null,
+  "refreshIntervalMinutes": 15,
+  "platforms": [
+    {
+      "name": "BookMyShow",
+      "status": "not_connected",
+      "ticketsSold": null,
+      "collection": null,
+      "shows": null,
+      "availableSeats": null,
+      "totalSeats": null,
+      "occupancy": null
+    },
+    {
+      "name": "District",
+      "status": "not_connected",
+      "ticketsSold": null,
+      "collection": null,
+      "shows": null,
+      "availableSeats": null,
+      "totalSeats": null,
+      "occupancy": null
+    },
+    {
+      "name": "PVR INOX",
+      "status": "not_connected",
+      "ticketsSold": null,
+      "collection": null,
+      "shows": null,
+      "availableSeats": null,
+      "totalSeats": null,
+      "occupancy": null
+    }
+  ],
+  "cities": [],
+  "theatres": [],
+  "history": [],
+  "dataNotes": "No live platform feeds connected yet. Null means unavailable, not zero."
+}
