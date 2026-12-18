@@ -1,0 +1,23 @@
+
+name: KING Tracker Data Check
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate KING data
+        run: |
+          python -c "import json; d=json.load(open('data.json')); assert d['movie']=='KING'; assert len(d['platforms'])==3; print('KING data validation successful')"
+          
