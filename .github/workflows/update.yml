@@ -2,7 +2,7 @@
 name: KING Tracker Data Check
 
 on:  
-push:
+  push:
     branches:
       - main
   schedule:
