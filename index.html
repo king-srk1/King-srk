@@ -2,128 +2,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KING | Ultimate Box Office Tracker</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080808;color:#fff;
- font-family:Arial,sans-serif
-}
-header{
- text-align:center;padding:30px 15px;
- background:linear-gradient(135deg,#350600,#080808);
- border-bottom:1px solid #63351b
-}
-header h1{
- color:#e7b36c;font-size:48px;
- letter-spacing:8px;margin:10px
-}
-header p{color:#aaa;font-size:11px;letter-spacing:3px}
-.container{max-width:1100px;margin:auto;padding:18px}
-h2{color:#e7b36c;font-size:18px;margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card,.platform{
- background:#151515;border:1px solid #292929;
- border-radius:12px;padding:18px
-}
-.card h3{font-size:12px;color:#aaa}
-.value{font-size:25px;color:#e7b36c;font-weight:bold}
-.sub{font-size:11px;color:#888;margin-top:7px}
-.platform{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:10px
-}
-.platform strong{color:#e7b36c}
-#data-status{color:#aaa;font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:13px 8px;text-align:left;border-bottom:1px solid #333}
-th{color:#e7b36c}
-.table-wrap{overflow-x:auto}
-footer{text-align:center;padding:30px;color:#777;font-size:11px}
-@media(max-width:450px){
- header h1{font-size:36px}
- .value{font-size:20px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KING | All India Box Office Tracker</title>
+  <meta name="theme-color" content="#101010">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101010;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 30px 18px;
+      text-align: center;
+      background: linear-gradient(135deg,#292019,#111);
+      border-bottom: 1px solid #51402e;
+    }
+    header h1 {
+      font-size: 38px;
+      letter-spacing: 7px;
+      margin: 0;
+      color: #e9c48a;
+    }
+    header p { color: #bbb; }
+    main { max-width: 1100px; margin: auto; padding: 20px; }
+    .notice {
+      padding: 14px;
+      border: 1px solid #705a37;
+      border-radius: 10px;
+      color: #e9c48a;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #1d1d1d;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h3 { color: #e9c48a; margin-top: 0; }
+    .number { font-size: 25px; font-weight: bold; }
+    .muted { color: #aaa; font-size: 13px; }
+    section { margin-top: 28px; }
+    footer {
+      text-align: center;
+      color: #888;
+      padding: 30px;
+      border-top: 1px solid #333;
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <h1>KING</h1>
+    <p>ALL INDIA BOX OFFICE & BOOKING TRACKER</p>
+    <div id="data-status">Loading tracker...</div>
+  </header>
 
-<header>
- <p>SHAH RUKH KHAN</p>
- <h1>KING</h1>
- <p>ULTIMATE BOX OFFICE TRACKER</p>
- <p>● ALL PLATFORM DASHBOARD</p>
-</header>
+  <main>
+    <div class="notice">
+      Live tracking dashboard | Verified data only
+    </div>
 
-<div class="container">
+    <section>
+      <h2>India Overview</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="muted">Tickets Sold</div>
+          <div class="number" id="tickets">N/A</div>
+        </div>
+        <div class="card">
+          <div class="muted">Collection</div>
+          <div class="number" id="collection">N/A</div>
+        </div>
+        <div class="card">
+          <div class="muted">Total Shows</div>
+          <div class="number" id="shows">N/A</div>
+        </div>
+        <div class="card">
+          <div class="muted">Occupancy</div>
+          <div class="number" id="occupancy">N/A</div>
+        </div>
+      </div>
+    </section>
 
- <p id="data-status">Loading data...</p>
+    <section>
+      <h2>Platform Tracking</h2>
+      <div class="grid" id="platforms"></div>
+    </section>
 
- <h2>BOX OFFICE OVERVIEW</h2>
+    <section>
+      <h2>City-wise Tracking</h2>
+      <div class="card" id="cities">
+        City data will appear here when connected.
+      </div>
+    </section>
 
- <div class="grid">
-  <div class="card">
-   <h3>TOTAL TICKETS SOLD</h3>
-   <div class="value" id="tickets">N/A</div>
-   <div class="sub">Combined platforms</div>
-  </div>
+    <section>
+      <h2>Theatre-wise Tracking</h2>
+      <div class="card" id="theatres">
+        Theatre data will appear here when connected.
+      </div>
+    </section>
 
-  <div class="card">
-   <h3>TOTAL COLLECTION</h3>
-   <div class="value" id="collection">N/A</div>
-   <div class="sub">Verified reported collection</div>
-  </div>
+    <section>
+      <h2>Data Information</h2>
+      <div class="card" id="data-note">
+        Waiting for verified data.
+      </div>
+    </section>
+  </main>
 
-  <div class="card">
-   <h3>TOTAL SHOWS</h3>
-   <div class="value" id="shows">N/A</div>
-   <div class="sub">Combined platforms</div>
-  </div>
+  <footer>
+    KING Tracker | Independent tracking project
+  </footer>
 
-  <div class="card">
-   <h3>OCCUPANCY</h3>
-   <div class="value" id="occupancy">N/A</div>
-   <div class="sub">Combined seat occupancy</div>
-  </div>
- </div>
-
- <h2>PLATFORM BREAKDOWN</h2>
- <div id="platforms"></div>
-
- <h2>CITY-WISE TRACKING</h2>
- <div class="card table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>City</th>
-     <th>Tickets</th>
-     <th>Shows</th>
-     <th>Occupancy</th>
-    </tr>
-   </thead>
-   <tbody id="cities">
-    <tr><td colspan="4">Waiting for data</td></tr>
-   </tbody>
-  </table>
- </div>
-
- <h2>DATA SOURCE INFORMATION</h2>
- <div class="card">
-  <p id="data-note" class="sub">
-   Waiting for data source information.
-  </p>
- </div>
-
-</div>
-
-<footer>
- KING • FAN-MADE BOX OFFICE TRACKER
-</footer>
-
-<script src="./app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
