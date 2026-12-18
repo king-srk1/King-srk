@@ -2,12 +2,14 @@
 {
   "movie": "KING",
   "currency": "INR",
+  "coverage": "India",
   "lastUpdated": null,
   "refreshIntervalMinutes": 15,
   "platforms": [
     {
       "name": "BookMyShow",
-      "status": "not_connected",
+      "status": "awaiting_authorized_data",
+      "citiesCovered": 0,
       "ticketsSold": null,
       "collection": null,
       "shows": null,
@@ -17,7 +19,8 @@
     },
     {
       "name": "District",
-      "status": "not_connected",
+      "status": "awaiting_authorized_data",
+      "citiesCovered": 0,
       "ticketsSold": null,
       "collection": null,
       "shows": null,
@@ -27,7 +30,8 @@
     },
     {
       "name": "PVR INOX",
-      "status": "not_connected",
+      "status": "awaiting_authorized_data",
+      "citiesCovered": 0,
       "ticketsSold": null,
       "collection": null,
       "shows": null,
@@ -39,5 +43,5 @@
   "cities": [],
   "theatres": [],
   "history": [],
-  "dataNotes": "No live platform feeds connected yet. Null means unavailable, not zero."
+  "dataNotes": "All-India tracking structure created. Live platform data requires authorized feeds. Null means unavailable, not zero."
 }
