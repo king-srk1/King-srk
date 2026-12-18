@@ -1,7 +1,10 @@
 
 name: KING Tracker Data Check
 
-on:
+on:  
+push:
+    branches:
+      - main
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
