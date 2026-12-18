@@ -40,8 +40,19 @@
       "occupancy": null
     }
   ],
-  "cities": [],
-  "theatres": [],
+  "cities": [
+  {"name": "Mumbai", "ticketsSold": null, "shows": null},
+  {"name": "Delhi NCR", "ticketsSold": null, "shows": null},
+  {"name": "Hyderabad", "ticketsSold": null, "shows": null},
+  {"name": "Bengaluru", "ticketsSold": null, "shows": null},
+  {"name": "Chennai", "ticketsSold": null, "shows": null},
+  {"name": "Kolkata", "ticketsSold": null, "shows": null},
+  {"name": "Pune", "ticketsSold": null, "shows": null},
+  {"name": "Ahmedabad", "ticketsSold": null, "shows": null},
+  {"name": "Lucknow", "ticketsSold": null, "shows": null},
+  {"name": "Jaipur", "ticketsSold": null, "shows": null}
+],
+"theatres": []
   "history": [],
   "dataNotes": "All-India tracking structure created. Live platform data requires authorized feeds. Null means unavailable, not zero."
 }
