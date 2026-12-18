@@ -3,145 +3,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KING | Live Box Office Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING | Ultimate Box Office Tracker</title>
 
 <style>
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:#080808;
-  color:white;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#fff;
+ font-family:Arial,sans-serif
 }
-
-header {
-  padding:25px 18px;
-  text-align:center;
-  background:linear-gradient(135deg,#260000,#080808);
-  border-bottom:1px solid #542020;
+header{
+ text-align:center;padding:30px 15px;
+ background:linear-gradient(135deg,#350600,#080808);
+ border-bottom:1px solid #63351b
 }
-
-header h1 {
-  font-size:42px;
-  letter-spacing:7px;
-  margin:5px;
-  color:#e7b36c;
+header h1{
+ color:#e7b36c;font-size:48px;
+ letter-spacing:8px;margin:10px
 }
-
-header p {
-  color:#aaa;
-  letter-spacing:3px;
-  font-size:11px;
+header p{color:#aaa;font-size:11px;letter-spacing:3px}
+.container{max-width:1100px;margin:auto;padding:18px}
+h2{color:#e7b36c;font-size:18px;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card,.platform{
+ background:#151515;border:1px solid #292929;
+ border-radius:12px;padding:18px
 }
-
-.live {
-  color:#ff4444;
-  font-size:12px;
-  margin-top:15px;
+.card h3{font-size:12px;color:#aaa}
+.value{font-size:25px;color:#e7b36c;font-weight:bold}
+.sub{font-size:11px;color:#888;margin-top:7px}
+.platform{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:10px
 }
-
-.container {
-  max-width:1100px;
-  margin:auto;
-  padding:18px;
-}
-
-.section-title {
-  color:#e7b36c;
-  margin:28px 0 15px;
-  font-size:18px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.card {
-  background:#151515;
-  padding:18px;
-  border:1px solid #292929;
-  border-radius:12px;
-}
-
-.card h3 {
-  color:#aaa;
-  font-size:12px;
-  margin:0 0 12px;
-}
-
-.value {
-  font-size:25px;
-  font-weight:bold;
-  color:#e7b36c;
-}
-
-.sub {
-  color:#777;
-  font-size:11px;
-  margin-top:7px;
-}
-
-.platform {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:17px;
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:10px;
-  margin-bottom:10px;
-}
-
-.platform strong {
-  font-size:14px;
-}
-
-.platform span {
-  color:#e7b36c;
-  font-weight:bold;
-}
-
-.bar {
-  height:9px;
-  background:#333;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
-}
-
-.fill {
-  height:100%;
-  background:linear-gradient(90deg,#9c351c,#e7b36c);
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-}
-
-th,td {
-  padding:13px 8px;
-  text-align:left;
-  border-bottom:1px solid #292929;
-}
-
-th { color:#e7b36c; }
-
-footer {
-  text-align:center;
-  padding:30px;
-  color:#666;
-  font-size:11px;
-}
-
-@media(max-width:500px) {
-  .value {font-size:20px;}
-  header h1 {font-size:34px;}
+.platform strong{color:#e7b36c}
+#data-status{color:#aaa;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:13px 8px;text-align:left;border-bottom:1px solid #333}
+th{color:#e7b36c}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;padding:30px;color:#777;font-size:11px}
+@media(max-width:450px){
+ header h1{font-size:36px}
+ .value{font-size:20px}
 }
 </style>
 </head>
@@ -149,196 +53,77 @@ footer {
 <body>
 
 <header>
-  <p>SHAH RUKH KHAN PRESENTS</p>
-  <h1>KING</h1>
-  <p>THE BOX OFFICE TRACKER</p>
-  <div class="live">● TRACKER DASHBOARD</div>
+ <p>SHAH RUKH KHAN</p>
+ <h1>KING</h1>
+ <p>ULTIMATE BOX OFFICE TRACKER</p>
+ <p>● ALL PLATFORM DASHBOARD</p>
 </header>
 
 <div class="container">
 
-  <h2 class="section-title">BOX OFFICE OVERVIEW</h2>
+ <p id="data-status">Loading data...</p>
 
-  <div class="grid">
+ <h2>BOX OFFICE OVERVIEW</h2>
 
-    <div class="card">
-      <h3>TOTAL TICKETS SOLD</h3>
-      <div class="value" id="tickets">0</div>
-      <div class="sub">Combined platforms</div>
-    </div>
-
-    <div class="card">
-      <h3>TOTAL COLLECTION</h3>
-      <div class="value" id="collection">₹0</div>
-      <div class="sub">Reported booking collection</div>
-    </div>
-
-    <div class="card">
-      <h3>TOTAL SHOWS</h3>
-      <div class="value" id="shows">0</div>
-      <div class="sub">Combined platforms</div>
-    </div>
-
-    <div class="card">
-      <h3>AVERAGE OCCUPANCY</h3>
-      <div class="value" id="occupancy">0%</div>
-      <div class="sub">Across reported seats</div>
-    </div>
-
+ <div class="grid">
+  <div class="card">
+   <h3>TOTAL TICKETS SOLD</h3>
+   <div class="value" id="tickets">N/A</div>
+   <div class="sub">Combined platforms</div>
   </div>
-
-  <h2 class="section-title">PLATFORM BREAKDOWN</h2>
-
-  <div id="platforms"></div>
-
-  <h2 class="section-title">CITY-WISE TRACKING</h2>
-
-  <div class="card" style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr>
-          <th>City</th>
-          <th>Tickets</th>
-          <th>Shows</th>
-          <th>Occupancy</th>
-        </tr>
-      </thead>
-      <tbody id="cities"></tbody>
-    </table>
-  </div>
-
-  <h2 class="section-title">DATA STATUS</h2>
 
   <div class="card">
-    <div id="updated">Waiting for data...</div>
-    <div class="sub">
-      Figures are based on the supplied dataset.
-      This dashboard does not independently verify live sales.
-    </div>
+   <h3>TOTAL COLLECTION</h3>
+   <div class="value" id="collection">N/A</div>
+   <div class="sub">Verified reported collection</div>
   </div>
+
+  <div class="card">
+   <h3>TOTAL SHOWS</h3>
+   <div class="value" id="shows">N/A</div>
+   <div class="sub">Combined platforms</div>
+  </div>
+
+  <div class="card">
+   <h3>OCCUPANCY</h3>
+   <div class="value" id="occupancy">N/A</div>
+   <div class="sub">Combined seat occupancy</div>
+  </div>
+ </div>
+
+ <h2>PLATFORM BREAKDOWN</h2>
+ <div id="platforms"></div>
+
+ <h2>CITY-WISE TRACKING</h2>
+ <div class="card table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>City</th>
+     <th>Tickets</th>
+     <th>Shows</th>
+     <th>Occupancy</th>
+    </tr>
+   </thead>
+   <tbody id="cities">
+    <tr><td colspan="4">Waiting for data</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <h2>DATA SOURCE INFORMATION</h2>
+ <div class="card">
+  <p id="data-note" class="sub">
+   Waiting for data source information.
+  </p>
+ </div>
 
 </div>
 
 <footer>
-  KING BOX OFFICE TRACKER • FAN-MADE PROJECT
+ KING • FAN-MADE BOX OFFICE TRACKER
 </footer>
 
-<script>
-
-// UPDATE THESE VALUES WITH VERIFIED DATA
-
-const data = {
-  platforms: [
-    {
-      name:"BookMyShow",
-      tickets:0,
-      shows:0,
-      collection:0,
-      soldSeats:0,
-      totalSeats:0
-    },
-    {
-      name:"District",
-      tickets:0,
-      shows:0,
-      collection:0,
-      soldSeats:0,
-      totalSeats:0
-    },
-    {
-      name:"PVR INOX",
-      tickets:0,
-      shows:0,
-      collection:0,
-      soldSeats:0,
-      totalSeats:0
-    }
-  ],
-
-  cities: [
-    {name:"Mumbai",tickets:0,shows:0,occupancy:0},
-    {name:"Delhi",tickets:0,shows:0,occupancy:0},
-    {name:"Bengaluru",tickets:0,shows:0,occupancy:0},
-    {name:"Hyderabad",tickets:0,shows:0,occupancy:0},
-    {name:"Lucknow",tickets:0,shows:0,occupancy:0}
-  ]
-};
-
-function formatNumber(n) {
-  return Number(n).toLocaleString("en-IN");
-}
-
-function render() {
-
-  let tickets = 0;
-  let collection = 0;
-  let shows = 0;
-  let soldSeats = 0;
-  let totalSeats = 0;
-
-  data.platforms.forEach(p => {
-    tickets += p.tickets;
-    collection += p.collection;
-    shows += p.shows;
-    soldSeats += p.soldSeats;
-    totalSeats += p.totalSeats;
-  });
-
-  const occupancy = totalSeats
-    ? (soldSeats / totalSeats * 100).toFixed(1)
-    : 0;
-
-  document.getElementById("tickets").textContent =
-    formatNumber(tickets);
-
-  document.getElementById("collection").textContent =
-    "₹" + formatNumber(collection);
-
-  document.getElementById("shows").textContent =
-    formatNumber(shows);
-
-  document.getElementById("occupancy").textContent =
-    occupancy + "%";
-
-  document.getElementById("platforms").innerHTML =
-    data.platforms.map(p => {
-      const percentage = p.totalSeats
-        ? p.soldSeats / p.totalSeats * 100
-        : 0;
-
-      return `
-        <div class="platform">
-          <div>
-            <strong>${p.name}</strong>
-            <div class="sub">
-              ${formatNumber(p.tickets)} tickets •
-              ${formatNumber(p.shows)} shows
-            </div>
-            <div class="bar" style="width:190px">
-              <div class="fill" style="width:${percentage}%"></div>
-            </div>
-          </div>
-          <span>₹${formatNumber(p.collection)}</span>
-        </div>
-      `;
-    }).join("");
-
-  document.getElementById("cities").innerHTML =
-    data.cities.map(c => `
-      <tr>
-        <td>${c.name}</td>
-        <td>${formatNumber(c.tickets)}</td>
-        <td>${formatNumber(c.shows)}</td>
-        <td>${c.occupancy}%</td>
-      </tr>
-    `).join("");
-
-  document.getElementById("updated").textContent =
-    "Last updated: " + new Date().toLocaleString("en-IN");
-}
-
-render();
-
-</script>
+<script src="./app.js"></script>
 </body>
 </html>
