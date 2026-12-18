@@ -24,39 +24,43 @@ function setText(id, value) {
   if (element) element.textContent = value;
 }
 
+function createCard(title, details) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  card.appendChild(heading);
+
+  details.forEach(detail => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = detail;
+    card.appendChild(paragraph);
+  });
+
+  return card;
+}
+
 function renderPlatforms(platforms = []) {
   const container = $("platforms");
   if (!container) return;
 
-  container.innerHTML = "";
+  container.replaceChildren();
 
-  platforms.forEach((platform) => {
-    const card = document.createElement("div");
-    card.className = "platform-card";
+  platforms.forEach(platform => {
+    const card = createCard(platform.name, [
+      "Status: " + (
+        platform.status === "connected"
+          ? "Connected"
+          : "Awaiting verified data"
+      ),
+      "Cities covered: " + formatNumber(platform.citiesCovered),
+      "Tickets sold: " + formatNumber(platform.ticketsSold),
+      "Shows: " + formatNumber(platform.shows),
+      "Collection: " + formatMoney(platform.collection),
+      "Occupancy: " + formatPercent(platform.occupancy)
+    ]);
 
-    const heading = document.createElement("h3");
-    heading.textContent = platform.name;
-
-    const status = document.createElement("p");
-    status.textContent =
-      platform.status === "connected"
-        ? "Connected"
-        : "Awaiting verified data";
-
-    const details = document.createElement("p");
-    details.textContent =
-      `Tickets: ${formatNumber(platform.ticketsSold)} | ` +
-      `Shows: ${formatNumber(platform.shows)}`;
-
-    const collection = document.createElement("p");
-    collection.textContent =
-      `Collection: ${formatMoney(platform.collection)}`;
-
-    const occupancy = document.createElement("p");
-    occupancy.textContent =
-      `Occupancy: ${formatPercent(platform.occupancy)}`;
-
-    card.append(heading, status, details, collection, occupancy);
     container.appendChild(card);
   });
 }
@@ -65,76 +69,113 @@ function renderCities(cities = []) {
   const container = $("cities");
   if (!container) return;
 
-  container.innerHTML = "";
+  container.replaceChildren();
 
   if (!cities.length) {
-    container.textContent = "City-wise data not available yet.";
+    container.textContent = "City data not available yet.";
     return;
   }
 
-  cities.forEach((city) => {
-    const item = document.createElement("p");
-    item.textContent =
-      `${city.name}: ${formatNumber(city.ticketsSold)} tickets | ` +
-      `${formatNumber(city.shows)} shows`;
-    container.appendChild(item);
+  cities.forEach(city => {
+    const card = createCard(city.name, [
+      "Tickets sold: " + formatNumber(city.ticketsSold),
+      "Shows: " + formatNumber(city.shows)
+    ]);
+
+    container.appendChild(card);
+  });
+}
+
+function renderTheatres(theatres = []) {
+  const container = $("theatres");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!theatres.length) {
+    container.textContent =
+      "Theatre-wise booking data will appear when connected.";
+    return;
+  }
+
+  theatres.forEach(theatre => {
+    const card = createCard(theatre.name, [
+      "City: " + (theatre.city || "N/A"),
+      "Shows: " + formatNumber(theatre.shows),
+      "Tickets sold: " + formatNumber(theatre.ticketsSold),
+      "Collection: " + formatMoney(theatre.collection)
+    ]);
+
+    container.appendChild(card);
   });
 }
 
 function renderDashboard(data) {
   const platforms = data.platforms || [];
 
-  const validTickets = platforms
+  const tickets = platforms
     .map(p => p.ticketsSold)
     .filter(v => v !== null && v !== undefined);
 
-  const validCollections = platforms
+  const collections = platforms
     .map(p => p.collection)
     .filter(v => v !== null && v !== undefined);
 
-  const validShows = platforms
+  const shows = platforms
     .map(p => p.shows)
     .filter(v => v !== null && v !== undefined);
-
-  const tickets = validTickets.length
-    ? validTickets.reduce((a, b) => a + Number(b), 0)
-    : null;
-
-  const collection = validCollections.length
-    ? validCollections.reduce((a, b) => a + Number(b), 0)
-    : null;
-
-  const shows = validShows.length
-    ? validShows.reduce((a, b) => a + Number(b), 0)
-    : null;
 
   const occupancies = platforms
     .map(p => p.occupancy)
     .filter(v => v !== null && v !== undefined);
 
-  const occupancy = occupancies.length
-    ? occupancies.reduce((a, b) => a + Number(b), 0) /
-      occupancies.length
-    : null;
+  setText(
+    "tickets",
+    tickets.length
+      ? formatNumber(tickets.reduce((a, b) => a + Number(b), 0))
+      : "N/A"
+  );
 
-  setText("tickets", formatNumber(tickets));
-  setText("collection", formatMoney(collection));
-  setText("shows", formatNumber(shows));
-  setText("occupancy", formatPercent(occupancy));
+  setText(
+    "collection",
+    collections.length
+      ? formatMoney(collections.reduce((a, b) => a + Number(b), 0))
+      : "N/A"
+  );
+
+  setText(
+    "shows",
+    shows.length
+      ? formatNumber(shows.reduce((a, b) => a + Number(b), 0))
+      : "N/A"
+  );
+
+  setText(
+    "occupancy",
+    occupancies.length
+      ? formatPercent(
+          occupancies.reduce((a, b) => a + Number(b), 0) /
+          occupancies.length
+        )
+      : "N/A"
+  );
 
   renderPlatforms(platforms);
   renderCities(data.cities || []);
+  renderTheatres(data.theatres || []);
 
   setText(
     "data-status",
     data.lastUpdated
-      ? "Last updated: " + new Date(data.lastUpdated).toLocaleString("en-IN")
+      ? "Last updated: " +
+        new Date(data.lastUpdated).toLocaleString("en-IN")
       : "Waiting for verified platform data"
   );
 
   setText(
     "data-note",
-    data.dataNotes || "Unavailable values are shown as N/A, not zero."
+    data.dataNotes ||
+      "Only verified data is displayed. N/A means unavailable."
   );
 }
 
@@ -150,8 +191,9 @@ async function loadDashboard() {
 
     const data = await response.json();
     renderDashboard(data);
+
   } catch (error) {
-    console.error(error);
+    console.error("Dashboard error:", error);
     setText("data-status", "Unable to load dashboard data");
   }
 }
